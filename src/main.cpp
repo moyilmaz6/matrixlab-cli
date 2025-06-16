@@ -87,20 +87,20 @@ int main()
         "cofactor", "rref", "identity", "copy"};
 
     // // Add some test variables
-    // global["x"] = 2.0f;
-    // global["v1"] = Vektor("v1", {1, 2, 3});
-    // global["v2"] = Vektor("v2", {4, 5, 6});
-    // global["A"] = Matrix("A", {{1, 2}, {3, 4}});
-    // global["B"] = Matrix("B", {{5, 6}, {7, 8}});
-    //
-    // Matrix mat("ABC", 5, 7);
-    // global[mat];
-    //
-    // float num = 1923.000;
-    // global[num];
-    //
-    // global["Number1"] = 2004.0f;
-    // global["Number2"] = 23.0f;
+    global["x"] = 2.0f;
+    global["v1"] = Vektor("v1", {1, 2, 3});
+    global["v2"] = Vektor("v2", {4, 5, 6});
+    global["A"] = Matrix("A", {{1, 2}, {3, 4}});
+    global["B"] = Matrix("B", {{5, 6}, {7, 8}});
+
+    Matrix mat("ABC", 5, 7);
+    global[mat];
+
+    float num = 1923.000;
+    global[num];
+
+    global["Number1"] = 2004.0f;
+    global["Number2"] = 23.0f;
 
     program(global, keywords);
 
