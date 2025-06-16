@@ -1,0 +1,34 @@
+# === Build directories ===
+/cmake-build-*/        # CLion's build output
+/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# === Compiled objects and binaries ===
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.out
+*.a
+*.lib
+
+# === IDE-specific folders ===
+.vscode/
+.idea/
+.cache/
+.fleet/
+
+# === System files ===
+*.log
+*.DS_Store
+Thumbs.db
+
+# === Other temporary files ===
+*.tmp
+*.user
+*.swp
+*.bak

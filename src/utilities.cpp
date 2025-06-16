@@ -1,0 +1,112 @@
+#include "utilities.hpp"
+
+// Interpreter utility functions
+Matrix& find(const std::string& id, std::vector<Matrix>& matrices)
+{
+    for (auto& m : matrices)
+    {
+        if (m.getId() == id)
+        {
+            return m;
+        }
+    }
+    throw std::invalid_argument("Non-existing Matrix");
+}
+
+Vektor& find(const std::string& id, std::vector<Vektor>& vektors)
+{
+    for (auto& v : vektors)
+    {
+        if (v.getId() == id)
+        {
+            return v;
+        }
+    }
+    throw std::invalid_argument("Non-existing Vektor");
+}
+
+void del(const std::string& id, std::vector<Matrix>& matrices)
+{
+    for (auto it = matrices.begin(); it != matrices.end(); it++)
+    {
+        if (it->getId() == id)
+        {
+            matrices.erase(it);
+            std::cout << "Matrix deleted." << std::endl;
+            return;
+        }
+    }
+    std::cout << "Matrix not found." << std::endl;
+}
+
+void del(const std::string& id, std::vector<Vektor>& vektors)
+{
+    for (auto it = vektors.begin(); it != vektors.end(); it++)
+    {
+        if (it->getId() == id)
+        {
+            vektors.erase(it);
+            std::cout << "Vector deleted." << std::endl;
+            return;
+        }
+    }
+    std::cout << "Vector not found." << std::endl;
+}
+
+void list(const std::vector<Matrix>& matrices)
+{
+    std::cout << "Matrices: ";
+    for (auto& m : matrices)
+    {
+        std::cout << m.getId() + " ";
+    }
+    std::cout << '\n';
+}
+
+void list(const std::vector<Vektor>& vektors)
+{
+    std::cout << "Vektors: ";
+    for (auto& v : vektors)
+    {
+        std::cout << v.getId() + " ";
+    }
+    std::cout << '\n';
+}
+
+void saveVektor(const Vektor& vektor, std::vector<Vektor>& vektors)
+{
+    for (auto& v : vektors)
+    {
+        if (v.getId() == vektor.getId())
+        {
+            v = vektor;
+            return;
+        }
+    }
+    vektors.push_back(vektor);
+}
+
+void saveMatrix(const Matrix& matrix, std::vector<Matrix>& matrices)
+{
+    for (auto& m : matrices)
+    {
+        if (m.getId() == matrix.getId())
+        {
+            m = matrix;
+            return;
+        }
+    }
+}
+
+// Parsing helpers
+std::vector<float> readVector(const std::string& str)
+{
+    std::stringstream numStream(str);
+    float num;
+    std::vector<float> vek;
+    while (numStream >> num)
+    {
+        vek.push_back(num);
+    }
+    return vek;
+}
