@@ -232,21 +232,24 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
         {
             Value f = std::stof(obj.right);
             std::cout << "Storing under key: '" << name << "'\n";
-            ST[name] = f;
+            //ST[name] = f;
+            ST.update(name, f);
             return f;
         }
         if (words[0] == "v")
         {
             Value v = Vektor::fromString(words[1], obj.right); // redesign fromString()
             std::cout << "Storing under key: '" << name << "'\n";
-            ST[name] = v;
+            //ST[name] = v;
+            ST.update(name, v);
             return v;
         }
         if (words[0] == "m")
         {
             Value m = Matrix::fromString(words[1], obj.right); // redesign fromString()
             std::cout << "Storing under key: '" << name << "'\n";
-            ST[name] = m;
+            //ST[name] = m;
+            ST.update(name, m);
             return m;
         }
         else throw std::invalid_argument("Undefined type!");
@@ -273,7 +276,8 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
         }, result);
         std::cout << "Storing under key: '" << name << "'\n";
 
-        ST[name] = result;  // stored under user-defined name
+        //ST[name] = result;  // stored under user-defined name
+        ST.update(name, result);
         return result;
     }
 }

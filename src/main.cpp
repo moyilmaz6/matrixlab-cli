@@ -4,7 +4,8 @@
 void run(std::string& str, SymbolTable& ST, const std::unordered_set<std::string>& keywords, bool print, std::ostream& out)
 {
     Value result = solve(str, ST, keywords);
-    ST[result];
+    // ST[result];
+
     std::visit([print, &out](auto&& obj)
    {
        if (!print) return;
