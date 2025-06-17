@@ -98,6 +98,34 @@ void saveMatrix(const Matrix& matrix, std::vector<Matrix>& matrices)
     }
 }
 
+// Type deducing glue code that checks the first char for to decide wether the string is an object or a variable
+// then if it's an object it will determine the type of the object as m or v
+std::string typeDeduce(const std::string& str)
+{
+    std::string newStr = str;
+    if (str[0] == 'o')
+    {
+        int count = 0;
+        for (const char i : str)
+        {
+            if (i == ';') { count++; }
+        }
+        if (count == 1)
+        {
+            newStr[0] = 'v';
+        }
+        else
+        {
+            newStr[0] = 'm';
+        }
+    }
+    if (str[0] == 'v')
+    {
+        newStr[0] = 'f';
+    }
+    return str;
+}
+
 // Parsing helpers
 std::vector<float> readVector(const std::string& str)
 {

@@ -25,7 +25,7 @@ std::string Interpreter::evaluateFunction(const std::string& func, const std::st
         // Store it under a temp variable name
         std::string tempName = generateTempVar();
         ST[tempName] = obj;
-        //val = tempName; // update val to point to the stored variable
+        //val = tempName; // syncUser val to point to the stored variable
     }
     else
     {
@@ -233,7 +233,7 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
             Value f = std::stof(obj.right);
             std::cout << "Storing under key: '" << name << "'\n";
             //ST[name] = f;
-            ST.update(name, f);
+            ST.syncUser(name, f);
             return f;
         }
         if (words[0] == "v")
@@ -241,7 +241,7 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
             Value v = Vektor::fromString(words[1], obj.right); // redesign fromString()
             std::cout << "Storing under key: '" << name << "'\n";
             //ST[name] = v;
-            ST.update(name, v);
+            ST.syncUser(name, v);
             return v;
         }
         if (words[0] == "m")
@@ -249,7 +249,7 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
             Value m = Matrix::fromString(words[1], obj.right); // redesign fromString()
             std::cout << "Storing under key: '" << name << "'\n";
             //ST[name] = m;
-            ST.update(name, m);
+            ST.syncUser(name, m);
             return m;
         }
         else throw std::invalid_argument("Undefined type!");
@@ -277,7 +277,7 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
         std::cout << "Storing under key: '" << name << "'\n";
 
         //ST[name] = result;  // stored under user-defined name
-        ST.update(name, result);
+        ST.syncUser(name, result);
         return result;
     }
 }

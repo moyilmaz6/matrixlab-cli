@@ -21,12 +21,14 @@ private:
 public:
     SymbolTable();
 
-    Value& update(const std::string& key, const Value& val);
+    // Value& update(const std::string& key, const Value& val);
     Value& operator[](const std::string& key);
     Value& operator[](const Value& val);
 
     void setUser(SymbolTable* user);
-    SymbolTable* getUser();
+    SymbolTable& getUser() const;
+    void syncUser(const std::string& key, const Value& val);
+
     std::unordered_map<std::string, Value>& getTable();
     bool contains(const std::string& key) const;
     void clear();

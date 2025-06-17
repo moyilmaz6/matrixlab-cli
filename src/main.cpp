@@ -40,7 +40,7 @@ void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
         }
         else if (input_str == "list")
         {
-            ST.getUser()->dump();
+            ST.getUser().dump();
             continue;
         }
         else if (input_str.rfind("print ", 0) == 0)
@@ -87,21 +87,26 @@ int main()
     std::unordered_set<std::string> keywords = {"det", "inv", "transpose", "trace",
         "cofactor", "rref", "identity", "copy"};
 
-    // // Add some test variables
-    global["x"] = 2.0f;
-    global["v1"] = Vektor("v1", {1, 2, 3});
-    global["v2"] = Vektor("v2", {4, 5, 6});
-    global["A"] = Matrix("A", {{1, 2}, {3, 4}});
-    global["B"] = Matrix("B", {{5, 6}, {7, 8}});
+    // // // Add some test variables | Old Way
+    // global["x"] = 2.0f;
+    // global["v1"] = Vektor("v1", {1, 2, 3});
+    // global["v2"] = Vektor("v2", {4, 5, 6});
+    // global["A"] = Matrix("A", {{1, 2}, {3, 4}});
+    // global["B"] = Matrix("B", {{5, 6}, {7, 8}});
+    //
+    // Matrix mat("ABC", 5, 7);
+    // global[mat];
+    //
+    // float num = 1923.000;
+    // global[num];
+    //
+    // global["Number1"] = 2004.0f;
+    // global["Number2"] = 23.0f;
 
-    Matrix mat("ABC", 5, 7);
-    global[mat];
-
-    float num = 1923.000;
-    global[num];
-
-    global["Number1"] = 2004.0f;
-    global["Number2"] = 23.0f;
+    // Add some test variables | Updated
+    global.syncUser("Istanbul", 34.f);
+    global.syncUser("Oguz", Matrix("Oguz", {{6, 15, 37}}));
+    global.syncUser("Dasha", Vektor("Dasha", {1, 2, 3, 4, 5, 6, 7, 8, 9}));
 
     program(global, keywords);
 

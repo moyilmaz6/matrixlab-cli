@@ -21,7 +21,7 @@ std::string cppEngine(const std::string& input)
     }
     else if (input_str == "list")
     {
-        ST.getUser()->dump(out); //update function to take oss
+        ST.getUser().dump(out); //update function to take oss
         out << "memory dumped" << std::endl;
     }
     else if (input_str.rfind("print ", 0) == 0)

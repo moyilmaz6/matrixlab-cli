@@ -2,17 +2,19 @@
 
 SymbolTable::SymbolTable() = default;
 
-// tag the temporary variables with _temp<#>
-Value & SymbolTable::update(const std::string &key, const Value &val) {
-    if (user && !isTempVar(key)) {
-        this->user->update(key, val);
-    }
-    this->symbols[key] = val;
-    return this->symbols[key];
-}
+// this function syncs the global table values to user values if it's not a temporary system file
+// Value & SymbolTable::update(const std::string &key, const Value &val) {
+//     if (user && !isTempVar(key)) {
+//         this->user->update(key, val);
+//     }
+//     this->symbols[key] = val;
+//     return this->symbols[key];
+// }
+
 
 Value &SymbolTable::operator[](const std::string &key) {
-    return update(key, this->symbols[key]);
+    // return update(key, this->symbols[key]); // This initially inserts the key with a null value and calls update()
+    return this->symbols[key];
 }
 
 Value &SymbolTable::operator[](const Value &val) {
@@ -26,28 +28,29 @@ Value &SymbolTable::operator[](const Value &val) {
         }
     }, val);
 
-    if (key.empty()) {
-        key = std::visit([](auto &&obj) {
-            if constexpr (std::is_class_v<std::decay_t<decltype(obj)> >) {
-                return obj.getId();
-            } else {
-                return std::to_string(obj);
-            }
-        }, val);
-    }
-
-    if (!this->contains(key)) {
+    if (!this->contains(key)) { // insert if not already there
         this->symbols[key] = val;
     }
-    return this->update(key, val);
+    //return this->update(key, val);
+    return this->symbols[key]; // return a reference if already there
 }
 
 void SymbolTable::setUser(SymbolTable *user) {
     this->user = user;
 }
 
-SymbolTable * SymbolTable::getUser() {
-    return this->user;
+SymbolTable& SymbolTable::getUser() const
+{
+    return *this->user;
+}
+
+void SymbolTable::syncUser(const std::string& key, const Value& val)
+{
+    if (user && !isTempVar(key))
+    {
+        this->user->symbols[key] = val;
+    }
+    this->symbols[key] = val;
 }
 
 std::unordered_map<std::string, Value> &SymbolTable::getTable() {
@@ -98,7 +101,7 @@ void SymbolTable::dump(std::ostream &out) const {
             if constexpr (std::is_class_v<std::decay_t<decltype(obj)> >) {
                 out << "obj: " << obj.getId() << std::endl;
             } else {
-                out << "const: " << key << " = " << std::to_string(obj) << std::endl;
+                out << "var: " << key << " = " << std::to_string(obj) << std::endl;
             }
         }, val);
     }
