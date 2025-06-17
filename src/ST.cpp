@@ -99,9 +99,9 @@ void SymbolTable::dump(std::ostream &out) const {
     for (auto &[key, val]: this->symbols) {
         std::visit([&key, &out](auto &&obj) {
             if constexpr (std::is_class_v<std::decay_t<decltype(obj)> >) {
-                out << "obj: " << obj.getId() << std::endl;
+                out << "obj: " << obj.getId() << "\n";
             } else {
-                out << "var: " << key << " = " << std::to_string(obj) << std::endl;
+                out << "var: " << key << " = " << std::to_string(obj) << "\n";
             }
         }, val);
     }

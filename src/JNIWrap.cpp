@@ -4,6 +4,8 @@
 std::string cppEngine(const std::string& input)
 {
     static SymbolTable ST;
+    static SymbolTable user;
+    ST.setUser(&user);
     // TODO: Add more keywords from all defined functions
     static std::unordered_set<std::string> keywords = {"det", "inv", "transpose", "trace",
         "cofactor", "rref", "identity", "copy"};
