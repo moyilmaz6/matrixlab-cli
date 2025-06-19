@@ -16,42 +16,55 @@ std::string cppEngine(const std::string& input)
     std::ostringstream out;
     std::string input_str = input;
 
-    if (input_str == "clear")
-    {
-        ST.clear();
-        out << "memory cleared" << std::endl;
-    }
-    else if (input_str == "list")
-    {
-        ST.getUser().dump(out); //update function to take oss
-        out << "memory dumped" << std::endl;
-    }
-    else if (input_str.rfind("print ", 0) == 0)
+    // user commands
+    if (input_str.rfind("print", 0) == 0)
     {
         std::string var = input_str.substr(6);
         ST.print(var, out); //update function to take oss
-        out << "printed: " + var << std::endl;
+        out << "printed: " + var << "\n";
     }
     else if (input_str.rfind("remove", 0) == 0)
     {
         std::string var = input_str.substr(7);
         ST.remove(var);
-        out << "removed: " + var << std::endl;
+        out << "removed: " + var << "\n";
     }
-    else if (input_str == "help")
+    // intercom
+    else if (input_str.starts_with("/"))
     {
-        out << "Available commands: exit, clear, list, print, remove, help" << std::endl;
+        if (input_str == "/getTable")
+        {
+            ST.getUser().toFile(out);
+        }
+        else if (input_str == "/loadTable")
+        {
+            ST.clear();
+            discardFirstLine(input_str);
+            std::istringstream iss(input_str);
+            ST.fromFile(iss);
+        }
+        else if (input_str == "/clearTable")
+        {
+            ST.clear();
+            out << "table cleared" << "\n";
+        }
+        else if (input_str == "/dumpTable")
+        {
+            ST.getUser().dump(out);
+            out << "table dumped" << "\n";
+        }
+        else if (input_str == "/list")
+        {
+            ST.getUser().list(out);
+            out << "table listed" << "\n";
+        }
     }
-    else if (input_str == "SaveToFile")
-    {
-
-        out << "Saving..." << std::endl;
-    }
+    // send it to the interpreter
     else
     {
         try
         {
-            run(input_str, ST, keywords, true, out); //update function to take oss
+            run(input_str, ST, keywords, true, out); //updated function to take oss
         }
         catch (const std::exception& e)
         {

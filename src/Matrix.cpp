@@ -611,12 +611,8 @@ std::string Matrix::toString() const
         {
             matrix += (std::to_string((*this)(i, j)) + " ");
         }
-        // if (!matrix.empty() && matrix.back() == ' ')
-        // {
-        //     matrix.pop_back();
-        // }
         matrix.pop_back();
-        //matrix += ";";
+        matrix += ";";
     }
     return name + " " + matrix;
 }

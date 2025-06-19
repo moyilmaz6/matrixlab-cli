@@ -217,12 +217,8 @@ std::string Vektor::toString() const
     {
         vek += (std::to_string((*this)[i]) + " ");
     }
-    // if (!vek.empty() && vek.back() == ' ')
-    // {
-    //     vek.pop_back();
-    // }
     vek.pop_back();
-    //vek += ";";
+    vek += ";";
     return name + " " + vek;
 }
 

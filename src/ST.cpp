@@ -99,13 +99,22 @@ void SymbolTable::dump(std::ostream &out) const {
     for (auto &[key, val]: this->symbols) {
         std::visit([&key, &out](auto &&obj) {
             if constexpr (std::is_class_v<std::decay_t<decltype(obj)> >) {
-                out << "obj: " << obj.getId() << "\n";
+                out << "obj " << obj.getId() << "\n";
             } else {
-                out << "var: " << key << " = " << std::to_string(obj) << "\n";
+                out << "var " << key << "\n";
             }
         }, val);
     }
 }
+
+void SymbolTable::list(std::ostream& out) const
+{
+    for (auto &[key, val]: this->symbols)
+    {
+        out << key << "\n";
+    }
+}
+
 
 // flush outs the table line by line to an output stream to format it for ease of reading
 // TODO: mark the object type as either v, m, or f
@@ -114,7 +123,7 @@ void SymbolTable::toFile(std::ostream &out) const {
         std::visit([&key, &out](auto &&obj) {
             using T = std::decay_t<decltype(obj)>;
             if constexpr (std::is_same_v<T, Matrix>) {
-                out << "m " << obj.toString() << ";\n";
+                out << "m " << obj.toString() << ";\n"; // toString is in the form of <key> <value>;
             }
             if constexpr (std::is_same_v<T, Vektor>) {
                 out << "v " << obj.toString() << ";\n";

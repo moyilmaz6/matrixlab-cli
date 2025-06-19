@@ -138,3 +138,15 @@ std::vector<float> readVector(const std::string& str)
     }
     return vek;
 }
+std::string discardFirstLine(const std::string& str)
+{
+    std::stringstream ss(str);
+    std::string line;
+    std::getline(ss, line);
+    std::ostringstream remaining;
+    while (std::getline(ss, line))
+    {
+        remaining << line << '\n';
+    }
+    return remaining.str();
+}

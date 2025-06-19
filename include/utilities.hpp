@@ -24,5 +24,6 @@ std::string typeDeduce(const std::string& str);
 
 // Parsing helpers
 std::vector<float> readVector(const std::string& str);
+std::string discardFirstLine(const std::string& str);
 
 #endif // UTILITIES_HPP
