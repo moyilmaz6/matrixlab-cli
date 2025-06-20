@@ -47,7 +47,10 @@ Value fromString(std::string &str) {
         std::string matrixData;
         std::vector<std::vector<float>> data;
         while (getline(ss, matrixData, ';')) {
+            if (matrixData.find_first_not_of(" \t\r\n") != std::string::npos) // AI generated
+            {
             data.push_back(readVector(matrixData));
+            }
         }
         return Matrix(matrixName, data);
     }

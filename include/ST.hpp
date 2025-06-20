@@ -35,7 +35,7 @@ public:
     void dump(std::ostream& out = std::cout) const;
     void list(std::ostream& out = std::cout) const;
     void toFile(std::ostream& out = std::cout) const;
-    void fromFile(std::istream& in = std::cin);
+    void fromFile(std::istream& in = std::cin) const;
     void remove(const std::string& key);
     void print(const std::string& key, std::ostream& out = std::cout) const;
 

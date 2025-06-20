@@ -20,13 +20,13 @@ std::string cppEngine(const std::string& input)
     if (input_str.rfind("print", 0) == 0)
     {
         std::string var = input_str.substr(6);
-        ST.print(var, out); //update function to take oss
+        ST.getUser().print(var, out); //update function to take oss
         out << "printed: " + var << "\n";
     }
     else if (input_str.rfind("remove", 0) == 0)
     {
         std::string var = input_str.substr(7);
-        ST.remove(var);
+        ST.getUser().remove(var);
         out << "removed: " + var << "\n";
     }
     // intercom
@@ -36,12 +36,15 @@ std::string cppEngine(const std::string& input)
         {
             ST.getUser().toFile(out);
         }
-        else if (input_str == "/loadTable")
+        else if (input_str.starts_with("/loadTable"))
         {
             ST.clear();
-            discardFirstLine(input_str);
-            std::istringstream iss(input_str);
+            std::string cleanedString = discardFirstLine(input_str);
+            std::istringstream iss(cleanedString);
             ST.fromFile(iss);
+            out << "table loaded" << "\n";
+            //out << input_str << "\n"; // mirror to debug
+            //return input_str;
         }
         else if (input_str == "/clearTable")
         {
@@ -50,7 +53,7 @@ std::string cppEngine(const std::string& input)
         }
         else if (input_str == "/dumpTable")
         {
-            ST.getUser().dump(out);
+            ST.dump(out);
             out << "table dumped" << "\n";
         }
         else if (input_str == "/list")

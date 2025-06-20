@@ -123,10 +123,10 @@ void SymbolTable::toFile(std::ostream &out) const {
         std::visit([&key, &out](auto &&obj) {
             using T = std::decay_t<decltype(obj)>;
             if constexpr (std::is_same_v<T, Matrix>) {
-                out << "m " << obj.toString() << ";\n"; // toString is in the form of <key> <value>;
+                out << "m " << obj.toString() << "\n"; // toString is in the form of <key> <value>;
             }
             if constexpr (std::is_same_v<T, Vektor>) {
-                out << "v " << obj.toString() << ";\n";
+                out << "v " << obj.toString() << "\n";
             }
             if constexpr (std::is_same_v<T, float>) {
                 out << "f " << key << " " << std::to_string(obj) << ";\n";
@@ -136,7 +136,7 @@ void SymbolTable::toFile(std::ostream &out) const {
 }
 
 // reads from an input stream line by line to create fill the table
-void SymbolTable::fromFile(std::istream &in) {
+void SymbolTable::fromFile(std::istream &in) const {
     std::string line;
     std::string key;
     while (std::getline(in, line)) {
@@ -146,10 +146,10 @@ void SymbolTable::fromFile(std::istream &in) {
             key = getName(obj);
         }
         else {
-            size_t pos = line.find(' ', 2);
+            const size_t pos = line.find(' ', 2);
             key = line.substr(2, pos - 2);
         }
-        this->symbols[key] = obj;
+        this->getUser().symbols[key] = obj;
     }
 }
 
