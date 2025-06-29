@@ -1,26 +1,4 @@
 #include "main.hpp"
-#include "JNIWrap.hpp"
-
-void run(std::string& str, SymbolTable& ST, const std::unordered_set<std::string>& keywords, bool print, std::ostream& out)
-{
-    Value result = solve(str, ST, keywords);
-    // ST[result];
-
-    std::visit([print, &out](auto&& obj)
-   {
-       if (!print) return;
-
-       using T = std::decay_t<decltype(obj)>;
-       if constexpr (std::is_same_v<T, float>)
-       {
-           out << obj << "\n";
-       }
-       else
-       {
-           obj.print(out);
-       }
-   }, result);
-}
 
 void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
 {
@@ -98,7 +76,7 @@ int main()
     global.setUser(&user);
     // TODO: Add more keywords from all defined functions
     std::unordered_set<std::string> keywords = {"det", "inv", "transpose", "trace",
-        "cofactor", "rref", "identity", "copy"};
+        "cofactor", "rref", "identity", "copy", "dot", "cross", "mag", "norm"};
 
     // // // Add some test variables | Old Way
     // global["x"] = 2.0f;
@@ -118,8 +96,8 @@ int main()
 
     // Add some test variables | Updated
 
-    //runTests(global, keywords);
-    program(global, keywords);
+    runTests(global, keywords);
+    //program(global, keywords);
 
     return 0;
 }

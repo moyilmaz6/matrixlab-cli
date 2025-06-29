@@ -8,7 +8,6 @@
 #include <string>
 #include <sstream>
 #include <cmath>
-#include <stdexcept>
 
 class Vektor
 {

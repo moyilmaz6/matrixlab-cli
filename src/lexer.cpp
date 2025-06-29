@@ -8,7 +8,7 @@ Lexer::Lexer(const std::string& s) : input(s), pos(0)
 Token Lexer::next_token()
 {
     // skip whitespace
-    while (pos < input.size() && isspace(input[pos]))
+    while (pos < input.size() && (isspace(input[pos]) || input[pos] == ','))
     {
         pos++;
     }

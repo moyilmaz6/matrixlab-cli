@@ -1,7 +1,5 @@
 #include "value.hpp"
 
-#include "utilities.hpp"
-
 Matrix* toMatrix(Value& v)
 {
     return std::get_if<Matrix>(&v);

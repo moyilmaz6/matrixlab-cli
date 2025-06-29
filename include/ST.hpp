@@ -2,9 +2,7 @@
 #define ST_HPP
 
 #pragma once
-#include "parser.hpp"
-#include "Matrix.hpp"
-#include "Vektor.hpp"
+
 #include "value.hpp"
 #include <iostream>
 #include <unordered_map>

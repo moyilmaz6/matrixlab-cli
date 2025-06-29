@@ -27,7 +27,7 @@ Value Parser::nud()
         std::string name = current.name;
         advance();
         if (symbols.count(name)) return symbols[name];
-        throw std::runtime_error("Undefined variable: " + name);
+        throw std::runtime_error("Undefined variable in parser: " + name);
     }
     if (current.type == LPAREN)
     {
@@ -94,10 +94,12 @@ Value Parser::led(Value left)
         if constexpr (std::is_same_v<A, float>)
         {
             if (op == '*') return b * a;
+            if (op == '/') throw std::runtime_error("Scalar / Matrix is not defined!");
         }
         if constexpr (std::is_same_v<B, float>)
         {
             if (op == '*') return a * b;
+            if (op == '/') return a / b;
         }
         throw std::runtime_error("Unsupported token in led()");
     }, left, right);
@@ -137,7 +139,7 @@ Value eval(const std::string& str, std::unordered_map<std::string, Value>& symbo
 
     if (parser.get_current_token().type != END)
     {
-        throw std::runtime_error("Unexpected token after expression.");
+        throw std::runtime_error("Unexpected token after expression." + parser.get_current_token().name);
     }
 
     std::visit([print](auto&& obj)

@@ -161,7 +161,7 @@ Vektor Vektor::operator*(float scalar) const
 
 Vektor Vektor::operator/(float scalar) const
 {
-    Vektor resVek(this->id + "/" + std::to_string(scalar));
+    Vektor resVek(this->id + "d" + std::to_string(scalar));
     for (int i = 0; i < this->size(); i++)
     {
         resVek.vektor.push_back((*this)[i] / scalar);

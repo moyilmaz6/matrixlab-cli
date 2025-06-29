@@ -3,11 +3,13 @@
 
 #pragma once
 #include <variant>
-#include "Matrix.hpp"
-#include "Vektor.hpp"
 #include <iostream>
 #include <string>
 #include <sstream>
+
+#include "Matrix.hpp"
+#include "Vektor.hpp"
+#include "utilities.hpp"
 
 using Value = std::variant<float, Vektor, Matrix>;
 

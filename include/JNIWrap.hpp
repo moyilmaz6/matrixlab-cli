@@ -2,10 +2,11 @@
 #define JNIWRAP_HPP
 
 #pragma once
-#include "main.hpp"
+
 #include <mutex>
 #include <sstream>
-
+#include "utilities.hpp"
+#include "wrap.hpp"
 
 std::string cppEngine(const std::string& input);
 

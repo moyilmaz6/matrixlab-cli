@@ -2,14 +2,12 @@
 #define TESTS_HPP
 
 #pragma once
-#include "main.hpp"
-#include "ST.hpp"
+
+#include <unordered_set>
 #include <sstream>
 #include <iostream>
-#include <unordered_set>
+#include "wrap.hpp"
 
 void runTests(SymbolTable& ST, const std::unordered_set<std::string>& keywords);
-
-
 
 #endif //TESTS_HPP

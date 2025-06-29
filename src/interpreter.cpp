@@ -14,89 +14,179 @@ std::string Interpreter::generateTempVar()
 
 std::string Interpreter::evaluateFunction(const std::string& func, const std::string& val, SymbolTable& ST)
 {
-    Value obj;
+    if (val.find(',') != std::string::npos) // check the number of inputs
+    {
+        Value obj;
+        Value obj2;
 
-    auto it = ST.getTable().find(val);
-    if (it == ST.getTable().end())
+        std::stringstream ss(val);
+        std::string token;
+        std::vector<std::string> vect;
+        while (std::getline(ss, token, ','))
+        {
+            vect.push_back(token);
+        }
+        vect[0].pop_back(); // remove the last comma of the first parameter
+        if (vect.size() != 2)
+        {
+            throw std::runtime_error("Invalid function input: " + val);
+        }
+        for (auto& in : vect)
+        {
+            auto it = ST.getTable().find(in);
+            auto it2 = ST.getTable().find(in);
+            if (it == ST.getTable().end())
+            {
+                obj = eval(in, ST.getTable());
+                std::string tempName = generateTempVar();
+                ST[tempName] = obj;
+            }
+            else
+            {
+                obj = it->second;
+            }
+            if (it2 == ST.getTable().end())
+            {
+                obj2 = eval(in, ST.getTable());
+                std::string tempName = generateTempVar();
+                ST[tempName] = obj2;
+            }
+            else
+            {
+                obj2 = it2->second;
+            }
+            if (Vektor* vek = toVektor(obj)) // the first parameter is a vector
+            {
+                if (Vektor* vek2 = toVektor(obj2)) // the second parameter is a vector
+                {
+                    if (func == "dot")
+                    {
+                        float result = vek->dot(*vek2);
+                        std::string id = generateTempVar();
+                        ST[id] = result;
+                        return id;
+                    }
+                    else if (func == "cross")
+                    {
+                        Vektor cross = vek->cross(*vek2);
+                        std::string id = generateTempVar();
+                        ST[id] = cross;
+                        return id;
+                    }
+                    throw std::runtime_error("Unknown vector-vector function: " + func);
+                }
+            }
+            throw std::runtime_error("Invalid function input: " + val);
+        }
+        throw std::runtime_error("Interpreter error with " + func + " and " + val + " input");
+    }
+    else // single input functions
     {
-        // Evaluate the expression since it's not a known variable
-        obj = eval(val, ST.getTable());
+        Value obj;
+        auto it = ST.getTable().find(val);
+        if (it == ST.getTable().end())
+        {
+            // Evaluate the expression since it's not a known variable
+            obj = eval(val, ST.getTable());
 
-        // Store it under a temp variable name
-        std::string tempName = generateTempVar();
-        ST[tempName] = obj;
-        //val = tempName; // syncUser val to point to the stored variable
-    }
-    else
-    {
-        obj = it->second;
-    }
+            // Store it under a temp variable name
+            std::string tempName = generateTempVar();
+            ST[tempName] = obj;
+            //val = tempName; // syncUser val to point to the stored variable
+        }
+        else
+        {
+            obj = it->second;
+        }
 
-    Matrix* mat = toMatrix(obj);
-    if (!mat)
-    {
-        throw std::runtime_error(func + "() expects a matrix.");
-    }
-
-    if (func == "det")
-    {
-        float result = mat->det();
-        std::string id = generateTempVar();
-        ST[id] = result;
-        return id;
-    }
-    else if (func == "inv")
-    {
-        Matrix inv = mat->inverse();
-        std::string id = generateTempVar();
-        ST[id] = inv;
-        return id;
-    }
-    else if (func == "transpose")
-    {
-        Matrix tr = mat->transpose();
-        std::string id = generateTempVar();
-        ST[id] = tr;
-        return id;
-    }
-    else if (func == "trace")
-    {
-        float result = mat->trace();
-        std::string id = generateTempVar();
-        ST[id] = result;
-        return id;
-    }
-    else if (func == "cofactor")
-    {
-        Matrix cof = mat->cofactor();
-        std::string id = generateTempVar();
-        ST[id] = cof;
-        return id;
-    }
-    else if (func == "rref")
-    {
-        Matrix rref = mat->rref();
-        std::string id = generateTempVar();
-        ST[id] = rref;
-        return id;
-    }
-    else if (func == "identity")
-    {
-        Matrix identity = mat->identity();
-        std::string id = generateTempVar();
-        ST[id] = identity;
-        return id;
-    }
-    else if (func == "copy")
-    {
-        Matrix copy = mat->copy();
-        std::string id = generateTempVar();
-        ST[id] = copy;
-        return id;
-    }
-    else
-    {
-        throw std::runtime_error("Unknown function: " + func);
+        if (Matrix* mat = toMatrix(obj)) // matrix functions
+        {
+            if (func == "det")
+            {
+                float result = mat->det();
+                std::string id = generateTempVar();
+                ST[id] = result;
+                return id;
+            }
+            else if (func == "inv")
+            {
+                Matrix inv = mat->inverse();
+                std::string id = generateTempVar();
+                ST[id] = inv;
+                return id;
+            }
+            else if (func == "transpose")
+            {
+                Matrix tr = mat->transpose();
+                std::string id = generateTempVar();
+                ST[id] = tr;
+                return id;
+            }
+            else if (func == "trace")
+            {
+                float result = mat->trace();
+                std::string id = generateTempVar();
+                ST[id] = result;
+                return id;
+            }
+            else if (func == "cofactor")
+            {
+                Matrix cof = mat->cofactor();
+                std::string id = generateTempVar();
+                ST[id] = cof;
+                return id;
+            }
+            else if (func == "rref")
+            {
+                Matrix rref = mat->rref();
+                std::string id = generateTempVar();
+                ST[id] = rref;
+                return id;
+            }
+            else if (func == "identity")
+            {
+                Matrix identity = mat->identity();
+                std::string id = generateTempVar();
+                ST[id] = identity;
+                return id;
+            }
+            else if (func == "copy")
+            {
+                Matrix copy = mat->copy();
+                std::string id = generateTempVar();
+                ST[id] = copy;
+                return id;
+            }
+            else
+            {
+                throw std::runtime_error("Unknown matrix function: " + func);
+            }
+        }
+        else if (Vektor* vek = toVektor(obj)) // vector functions
+        {
+            if (func == "mag")
+            {
+                float mag = vek->magnitude();
+                std::string id = generateTempVar();
+                ST[id] = mag;
+                return id;
+            }
+            else if (func == "norm")
+            {
+                Vektor norm = vek->normalize();
+                std::string id = generateTempVar();
+                ST[id] = norm;
+                return id;
+            }
+            else
+            {
+                throw std::runtime_error("Unknown vector function: " + func);
+            }
+        }
+        else
+        {
+            throw std::runtime_error("Interpreter error with " + func + " and " + val + " input");
+        }
     }
 }
 

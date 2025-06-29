@@ -7,10 +7,7 @@
 #include <vector>
 #include <string>
 #include <sstream>
-#include <stdexcept>
 #include <cmath>
-#include <algorithm>
-#include <cstdlib>
 
 #include "Vektor.hpp"
 

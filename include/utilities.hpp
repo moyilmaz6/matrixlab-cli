@@ -3,13 +3,13 @@
 #define UTILITIES_HPP
 
 #pragma once
-#include <vector>
-#include <string>
 #include <sstream>
-#include "Matrix.hpp"
-#include "Vektor.hpp"
+#include <string>
+#include <unordered_set>
+#include <vector>
+#include <algorithm>
+
 #include "value.hpp"
-#include "algorithm"
 
 // Interpreter utility functions
 Matrix& find(const std::string& id, std::vector<Matrix>& matrices);
