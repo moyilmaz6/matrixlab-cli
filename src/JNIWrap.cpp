@@ -59,7 +59,7 @@ std::string cppEngine(const std::string& input)
         else if (input_str == "/list")
         {
             ST.getUser().list(out);
-            out << "table listed" << "\n";
+            out << "";
         }
     }
     // send it to the interpreter
