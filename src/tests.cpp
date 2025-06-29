@@ -76,5 +76,6 @@ void runTests(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
         counter++;
     }
     ST.getUser().dump();
+    // ST.dump();
     std::cout << counter << std::endl;
 }

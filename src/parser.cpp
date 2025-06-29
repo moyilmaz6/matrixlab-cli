@@ -137,9 +137,12 @@ Value eval(const std::string& str, std::unordered_map<std::string, Value>& symbo
     Parser parser(str, symbols);
     Value result = parser.expression();
 
-    if (parser.get_current_token().type != END)
+    if (!symbols.contains(parser.get_current_token().name))
     {
-        throw std::runtime_error("Unexpected token after expression." + parser.get_current_token().name);
+        if (parser.get_current_token().type != END)
+        {
+            throw std::runtime_error("Unexpected token after expression." + parser.get_current_token().name);
+        }
     }
 
     std::visit([print](auto&& obj)

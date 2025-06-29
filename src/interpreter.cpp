@@ -26,61 +26,56 @@ std::string Interpreter::evaluateFunction(const std::string& func, const std::st
         {
             vect.push_back(token);
         }
-        vect[0].pop_back(); // remove the last comma of the first parameter
+        //vect[0].pop_back(); // remove the last comma of the first parameter
+        vect[1].erase(0, 1); // remove the first space of the second parameter
         if (vect.size() != 2)
         {
             throw std::runtime_error("Invalid function input: " + val);
         }
-        for (auto& in : vect)
+
+        std::vector<Value*> results = {&obj, &obj2};
+
+        for (size_t i = 0; i < 2; ++i)
         {
+            const std::string& in = vect[i];
             auto it = ST.getTable().find(in);
-            auto it2 = ST.getTable().find(in);
             if (it == ST.getTable().end())
             {
-                obj = eval(in, ST.getTable());
+                Value temp = eval(in, ST.getTable());
                 std::string tempName = generateTempVar();
-                ST[tempName] = obj;
+                ST[tempName] = temp;
+                *(results[i]) = temp;
             }
             else
             {
-                obj = it->second;
+                *(results[i]) = it->second;
             }
-            if (it2 == ST.getTable().end())
+        }
+        if (Vektor* vek = toVektor(obj)) // the first parameter is a vector
+        {
+            if (Vektor* vek2 = toVektor(obj2)) // the second parameter is a vector
             {
-                obj2 = eval(in, ST.getTable());
-                std::string tempName = generateTempVar();
-                ST[tempName] = obj2;
-            }
-            else
-            {
-                obj2 = it2->second;
-            }
-            if (Vektor* vek = toVektor(obj)) // the first parameter is a vector
-            {
-                if (Vektor* vek2 = toVektor(obj2)) // the second parameter is a vector
+                if (func == "dot")
                 {
-                    if (func == "dot")
-                    {
-                        float result = vek->dot(*vek2);
-                        std::string id = generateTempVar();
-                        ST[id] = result;
-                        return id;
-                    }
-                    else if (func == "cross")
-                    {
-                        Vektor cross = vek->cross(*vek2);
-                        std::string id = generateTempVar();
-                        ST[id] = cross;
-                        return id;
-                    }
-                    throw std::runtime_error("Unknown vector-vector function: " + func);
+                    float result = vek->dot(*vek2);
+                    std::string id = generateTempVar();
+                    ST[id] = result;
+                    return id;
                 }
+                else if (func == "cross")
+                {
+                    Vektor cross = vek->cross(*vek2);
+                    std::string id = generateTempVar();
+                    ST[id] = cross;
+                    return id;
+                }
+                throw std::runtime_error("Unknown vector-vector function: " + func);
             }
             throw std::runtime_error("Invalid function input: " + val);
         }
         throw std::runtime_error("Interpreter error with " + func + " and " + val + " input");
     }
-    else // single input functions
+    else
     {
         Value obj;
         auto it = ST.getTable().find(val);
@@ -180,7 +175,7 @@ std::string Interpreter::evaluateFunction(const std::string& func, const std::st
             }
             else
             {
-                throw std::runtime_error("Unknown vector function: " + func);
+                throw std::runtime_error("Unknown vector function: " + func + "with the parameters: " + val);
             }
         }
         else
@@ -206,6 +201,10 @@ std::string Interpreter::interpret(std::string& str, SymbolTable& ST,
 
     if (!containsFunc(str))
     {
+        if (str.find(',') != std::string::npos) // TODO: Risky line
+        {
+            return str;
+        }
         Value result = eval(str, ST.getTable());
         std::string id = generateTempVar();
         ST[id] = result;
@@ -223,7 +222,7 @@ std::string Interpreter::interpret(std::string& str, SymbolTable& ST,
     const std::string& functionName = function.name;
     std::string argumentExpression = function.arg_expr;
 
-    // std::cout << "Parsing function: " << functionName << " with arguments: " << argumentExpression << std::endl;
+    std::cout << "Parsing function: " << functionName << " with arguments: " << argumentExpression << std::endl;
 
     std::string evaluatedArgument = interpret(argumentExpression, ST, keywords);
     std::string evaluatedResult = evaluateFunction(functionName, evaluatedArgument, ST);
@@ -353,14 +352,20 @@ Value solve(std::string& str, SymbolTable& ST, std::unordered_set<std::string> k
         // std::cout << "Eval successful\n";
 
         std::string id;
-        std::visit([&](auto& object) {
+        std::visit([&](auto& object)
+        {
             using T = std::decay_t<decltype(object)>;
-            if constexpr (std::is_same_v<T, float>) {
+            if constexpr (std::is_same_v<T, float>)
+            {
                 id = std::to_string(object);
-            } else if constexpr (std::is_same_v<T, Matrix> || std::is_same_v<T, Vektor>) {
+            }
+            else if constexpr (std::is_same_v<T, Matrix> || std::is_same_v<T, Vektor>)
+            {
                 object.setId(name);
                 id = object.getId();
-            } else {
+            }
+            else
+            {
                 throw std::runtime_error("Unsupported type");
             }
         }, result);
