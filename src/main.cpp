@@ -38,15 +38,24 @@ void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
             ST.clear();
             continue;
         }
-        else if (input_str == "list")
+        else if (input_str == "dump user")
         {
             ST.getUser().dump();
             continue;
         }
-        else if (input_str.rfind("print ", 0) == 0)
+        else if (input_str == "dump global")
+        {
+            ST.dump();
+        }
+        else if (input_str == "list")
+        {
+            ST.getUser().list();
+            continue;
+        }
+        else if (input_str.rfind("print", 0) == 0)
         {
             std::string var = input_str.substr(6);
-            ST.print(var);
+            ST.getUser().print(var);
             std::cout << "printed: " + var << std::endl;
         }
         else if (input_str.rfind("remove", 0) == 0)
@@ -57,10 +66,14 @@ void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
         }
         else if (input_str == "help")
         {
-            std::cout << "Available commands: exit, clear, list, print, remove, help" << std::endl;
+            std::cout << "Commands: exit, clear, list, dumb <user/global>, print <obj>, remove <obj>, functions, help" << std::endl;
             continue;
         }
-
+        else if (input_str == "functions")
+        {
+            std::cout << "Functions: " << std::endl;
+            continue;
+        }
         else
         {
             try
@@ -104,10 +117,8 @@ int main()
     // global["Number2"] = 23.0f;
 
     // Add some test variables | Updated
-    global.syncUser("Istanbul", 34.f);
-    global.syncUser("Oguz", Matrix("Oguz", {{6, 15, 37}}));
-    global.syncUser("Dasha", Vektor("Dasha", {1, 2, 3, 4, 5, 6, 7, 8, 9}));
 
+    //runTests(global, keywords);
     program(global, keywords);
 
     return 0;

@@ -544,7 +544,7 @@ Matrix Matrix::fromString(const std::string& id, const std::string& str)
     std::vector<std::vector<float>> m;
     std::stringstream ss(str);
     std::string token;
-    while (std::getline(ss, token, ','))
+    while (std::getline(ss, token, ';')) // TODO: update to ";"
     {
         std::stringstream numStream(token);
         float num;

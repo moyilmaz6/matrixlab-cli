@@ -26,10 +26,10 @@ std::string cppEngine(const std::string& input)
     else if (input_str.rfind("remove", 0) == 0)
     {
         std::string var = input_str.substr(7);
-        ST.getUser().remove(var);
+        ST.remove(var);
         out << "removed: " + var << "\n";
     }
-    // intercom
+    // JNI intercom
     else if (input_str.starts_with("/"))
     {
         if (input_str == "/getTable")
