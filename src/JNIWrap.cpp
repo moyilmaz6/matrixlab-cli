@@ -8,7 +8,7 @@ std::string cppEngine(const std::string& input)
     ST.setUser(&user);
     // TODO: Add more keywords from all defined functions
     static std::unordered_set<std::string> keywords = {"det", "inv", "transpose", "trace",
-        "cofactor", "rref", "identity", "copy"};
+        "cofactor", "rref", "identity", "mag", "norm", "dot", "cross"};
 
     static std::mutex engine_mutex;
     std::lock_guard<std::mutex> lock(engine_mutex);
@@ -20,7 +20,7 @@ std::string cppEngine(const std::string& input)
     if (input_str.rfind("print", 0) == 0)
     {
         std::string var = input_str.substr(6);
-        ST.getUser().print(var, out); //update function to take oss
+        ST.getUser().print(var, out); //updated function to take oss
         out << "printed: " + var << "\n";
     }
     else if (input_str.rfind("remove", 0) == 0)

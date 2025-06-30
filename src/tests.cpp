@@ -28,8 +28,11 @@ void runTests(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
     // Vector functions test
     ss << "mag = mag(vek1)" << '\n';
     ss << "norm = norm(vek1)" << '\n';
-    ss << "dot = dot(vek1, vek2)" << '\n'; // Broken
-    ss << "cross = cross(vek1, vek2)" << '\n'; // Broken
+    ss << "dot = dot(vek1, vek2)" << '\n';
+    ss << "cross = cross(vek1, vek2)" << '\n';
+    // Vector projections are not added yet
+    // ss << "DC = dot(vek1, vek2) * cross(vek1, vek2)" << '\n'; // works
+
 
     // currently m => matrix // 4 OP Test
     ss << "m mat1 = 1 2 3; 2 2 2; 7 8 9;" << '\n';

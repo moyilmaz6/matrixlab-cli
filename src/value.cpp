@@ -45,7 +45,7 @@ Value fromString(std::string &str) {
         std::string matrixData;
         std::vector<std::vector<float>> data;
         while (getline(ss, matrixData, ';')) {
-            if (matrixData.find_first_not_of(" \t\r\n") != std::string::npos) // AI generated
+            if (matrixData.find_first_not_of(" \t\r\n") != std::string::npos)
             {
             data.push_back(readVector(matrixData));
             }
@@ -61,6 +61,8 @@ Value fromString(std::string &str) {
         return Vektor(vectorName, data);
     }
     if (type == "f") { // it's a float
+        std::string variableName;
+        ss >> variableName;
         std::string f;
         getline(ss, f, ';');
         return std::stof(f);
