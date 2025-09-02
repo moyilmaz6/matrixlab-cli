@@ -72,7 +72,7 @@ jobs:
 
       - name: Configure (CMake + Ninja)
         run: >
-          cmake -S cpp -B build
+          cmake -S . -B build
           -G Ninja
           -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${{ github.workspace }}/build-out/${{ matrix.triplet }}
