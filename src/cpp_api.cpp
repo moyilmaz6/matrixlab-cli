@@ -3,7 +3,7 @@
 //
 #include "mathengine/cpp_api.hpp"
 
-std::string cppEngine(const std::string& input)
+std::string cpp_engine(const std::string& input)
 {
-    return cpp_engine(input);
+    return engine(input);
 }

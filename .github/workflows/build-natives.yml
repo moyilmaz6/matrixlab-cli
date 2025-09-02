@@ -1,0 +1,100 @@
+name: build-natives
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-natives-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.triplet }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            triplet: macos-aarch64
+            ext: dylib
+            extra_args: "-DCMAKE_OSX_ARCHITECTURES=arm64"
+          - os: ubuntu-20.04
+            triplet: linux-x86_64
+            ext: so
+            extra_args: ""
+          - os: windows-2022
+            triplet: windows-x86_64
+            ext: dll
+            extra_args: "-DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=ON"
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (for JNI)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up CMake (recent)
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: "3.28.4"
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v4
+
+      - name: Install build deps (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential
+
+      - name: Enable MSVC environment (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      # If you want ccache on macOS/Linux, uncomment the next two steps and the CMake arg below.
+      # - name: Setup ccache (non-Windows)
+      #   if: runner.os != 'Windows'
+      #   uses: hendrikmuhs/ccache-action@v1.2
+      #   with:
+      #     key: ${{ runner.os }}-ccache
+
+      - name: Configure (CMake + Ninja)
+        run: >
+          cmake -S cpp -B build
+          -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${{ github.workspace }}/build-out/${{ matrix.triplet }}
+          -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${{ github.workspace }}/build-out/${{ matrix.triplet }}
+          -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=${{ github.workspace }}/build-out/${{ matrix.triplet }}
+          ${{ matrix.extra_args }}
+          # -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: List staged outputs
+        run: |
+          echo "==== build-out/${{ matrix.triplet }} ===="
+          ls -al "${GITHUB_WORKSPACE}/build-out/${{ matrix.triplet }}" || true
+
+      - name: Upload native artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: natives-${{ matrix.triplet }}
+          path: |
+            build-out/${{ matrix.triplet }}/*.so
+            build-out/${{ matrix.triplet }}/*.dylib
+            build-out/${{ matrix.triplet }}/*.dll
+          if-no-files-found: error
