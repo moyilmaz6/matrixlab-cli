@@ -29,9 +29,25 @@ std::string engine(const std::string& input)
     }
     else if (input_str.rfind("remove", 0) == 0)
     {
+        if (input_str.size() < 7)
+        {
+            out << "please type in what to remove after the keyword" << "\n";
+            return out.str();
+        }
         std::string var = input_str.substr(7);
-        ST.remove(var);
-        out << "removed: " + var << "\n";
+        if (!var.empty())
+        {
+            if (ST.contains(var))
+            {
+                ST.remove(var);
+                out << "removed: " + var << "\n";
+            }
+        }
+        else
+        {
+            out << "please type in what to remove after the keyword" << "\n";
+            return out.str();
+        }
     }
     // JNI intercom
     else if (input_str.starts_with("/"))

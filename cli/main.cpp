@@ -38,9 +38,20 @@ void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
         }
         else if (input_str.rfind("remove", 0) == 0)
         {
+            if (input_str.size() < 7)
+            {
+                std::cout << "please type in what to remove after the keyword" << std::endl;
+                continue;
+            }
             std::string var = input_str.substr(7);
-            ST.remove(var);
-            std::cout << "removed: " + var << std::endl;
+            if (!var.empty())
+            {
+                if (ST.contains(var))
+                {
+                    ST.remove(var);
+                    std::cout << "removed: " + var << std::endl;
+                }
+            }
         }
         else if (input_str == "help")
         {
