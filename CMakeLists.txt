@@ -44,13 +44,21 @@ include_directories(include)
 file(GLOB ENGINE_SOURCES src/*.cpp)
 
 # --- CLI Executable (for testing/debugging) ---
-add_executable(matrixlab-cli ${ENGINE_SOURCES})
+add_executable(matrixlab-cli ${ENGINE_SOURCES}
+        tests/unit.cpp
+        cli/main.cpp)
 target_include_directories(matrixlab-cli PRIVATE ${JNI_INCLUDE_DIRS})
 # If your CLI embeds/launches the JVM via the Invocation API, link JNI libs:
 # target_link_libraries(matrixlab-cli PRIVATE ${JNI_LIBRARIES})
 
 # --- JNI Shared Library (loaded by the JVM) ---
-add_library(mathengine SHARED ${ENGINE_SOURCES})
+add_library(mathengine SHARED ${ENGINE_SOURCES}
+        include/mathengine/c_api.h
+        include/mathengine/cpp_api.hpp
+        src/engine.cpp
+        include/engine.hpp
+        src/cpp_api.cpp
+        src/c_api.c)
 target_include_directories(mathengine PRIVATE ${JNI_INCLUDE_DIRS})
 # When the JVM loads this library via JNI, you typically do NOT need to link ${JNI_LIBRARIES}
 

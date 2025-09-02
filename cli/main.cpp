@@ -44,13 +44,18 @@ void program(SymbolTable& ST, const std::unordered_set<std::string>& keywords)
         }
         else if (input_str == "help")
         {
-            std::cout << "Commands: exit, clear, list, dumb <user/global>, print <obj>, remove <obj>, functions, help" << std::endl;
+            std::cout << "Commands: exit, clear, list, dumb <user/global>, print <obj>, remove <obj>, functions, help, tests" << std::endl;
             continue;
         }
         else if (input_str == "functions")
         {
             std::cout << "Functions: " << std::endl;
             continue;
+        }
+        else if (input_str == "tests")
+        {
+            std::cout << "Tests: " << std::endl;
+            runTests(ST, keywords);
         }
         else
         {
@@ -78,26 +83,8 @@ int main()
     std::unordered_set<std::string> keywords = {"det", "inv", "transpose", "trace",
         "cofactor", "rref", "identity", "copy", "dot", "cross", "mag", "norm"};
 
-    // // // Add some test variables | Old Way
-    // global["x"] = 2.0f;
-    // global["v1"] = Vektor("v1", {1, 2, 3});
-    // global["v2"] = Vektor("v2", {4, 5, 6});
-    // global["A"] = Matrix("A", {{1, 2}, {3, 4}});
-    // global["B"] = Matrix("B", {{5, 6}, {7, 8}});
-    //
-    // Matrix mat("ABC", 5, 7);
-    // global[mat];
-    //
-    // float num = 1923.000;
-    // global[num];
-    //
-    // global["Number1"] = 2004.0f;
-    // global["Number2"] = 23.0f;
-
-    // Add some test variables | Updated
-
-    runTests(global, keywords);
-    //program(global, keywords);
+    // runTests(global, keywords);
+    program(global, keywords);
 
     return 0;
 }
